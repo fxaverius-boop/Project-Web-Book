@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════
+   MineCloud Design Tokens
+   ═══════════════════════════════════════════════ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Backgrounds */
+  --bg-paper: #F5F0E6;
+  --bg-card: #FFFFFF;
+  --bg-soft: #EDE5D3;
+  --bg-sand: #E0D4BB;
+
+  /* Text — Navy as primary */
+  --text-primary: #1E3A5F;
+  --text-secondary: #4A5C75;
+  --text-tertiary: #7A8499;
+  --text-inverse: #F5F0E6;
+
+  /* Primary Accents — From logo */
+  --accent-navy: #1E3A5F;
+  --accent-navy-bright: #2C4A6E;
+  --accent-blue: #5B9BD5;
+  --accent-blue-soft: #87CEEB;
+
+  /* Warm Accents — From logo */
+  --accent-gold: #D4A04A;
+  --accent-gold-bright: #E0B870;
+  --accent-terracotta: #C77B45;
+  --accent-terracotta-soft: #D8895A;
+
+  /* Lines & borders */
+  --line-subtle: rgba(30, 58, 95, 0.08);
+  --line-medium: rgba(30, 58, 95, 0.15);
+  --line-accent: rgba(91, 155, 213, 0.3);
+  --line-warm: rgba(199, 123, 69, 0.3);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors */
+  --color-paper: var(--bg-paper);
+  --color-card: var(--bg-card);
+  --color-soft: var(--bg-soft);
+  --color-sand: var(--bg-sand);
+
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-tertiary: var(--text-tertiary);
+  --color-inverse: var(--text-inverse);
+
+  --color-navy: var(--accent-navy);
+  --color-navy-bright: var(--accent-navy-bright);
+  --color-blue: var(--accent-blue);
+  --color-blue-soft: var(--accent-blue-soft);
+
+  --color-gold: var(--accent-gold);
+  --color-gold-bright: var(--accent-gold-bright);
+  --color-terracotta: var(--accent-terracotta);
+  --color-terracotta-soft: var(--accent-terracotta-soft);
+
+  --color-line-subtle: var(--line-subtle);
+  --color-line-medium: var(--line-medium);
+  --color-line-accent: var(--line-accent);
+  --color-line-warm: var(--line-warm);
+
+  /* Fonts */
+  --font-display: var(--font-fraunces), "Georgia", serif;
+  --font-body: var(--font-inter), "Helvetica Neue", sans-serif;
+  --font-mono: var(--font-jetbrains), "Courier New", monospace;
+
+  /* Spacing extensions */
+  --spacing-slide-x: 8rem;
+  --spacing-slide-y: 6rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ═══════════════════════════════════════════════
+   Base Styles
+   ═══════════════════════════════════════════════ */
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+}
+
+::selection {
+  background-color: var(--accent-gold);
+  color: var(--text-primary);
+}
+
+/* ═══════════════════════════════════════════════
+   Typography Utility Classes
+   ═══════════════════════════════════════════════ */
+
+.text-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.text-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.text-subhead {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.text-mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.text-mono-small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* ═══════════════════════════════════════════════
+   Ore body glow pulse
+   ═══════════════════════════════════════════════ */
+
+@keyframes ore-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(212, 160, 74, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(212, 160, 74, 0.6));
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-ore-glow {
+  animation: ore-glow 3s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════
+   Paper grain texture overlay
+   ═══════════════════════════════════════════════ */
+
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ═══════════════════════════════════════════════
+   Slide container
+   ═══════════════════════════════════════════════ */
+
+.slide {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
 }

@@ -1,65 +1,118 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState, useEffect, useCallback } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { EASE_OUT } from "@/lib/animations";
+
+import MineCloudLogo from "@/components/atoms/MineCloudLogo";
+import FigureLabel from "@/components/atoms/FigureLabel";
+import SlideCounter from "@/components/atoms/SlideCounter";
+import NavigationDots from "@/components/atoms/NavigationDots";
+import ProgressBar from "@/components/atoms/ProgressBar";
+import TopographicPattern from "@/components/visuals/TopographicPattern";
+import ParticleBackground from "@/components/visuals/ParticleBackground";
+
+import Slide1Cover from "@/components/slides/Slide1Cover";
+
+const SLIDES = [
+  { component: Slide1Cover, topic: "PARTNERSHIP PROPOSAL" },
+] as const;
+
+const TOTAL_SLIDES = 10;
+
+export default function Presentation() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const maxSlide = SLIDES.length - 1;
+
+  const goNext = useCallback(() => {
+    setCurrentSlide((prev) => Math.min(prev + 1, maxSlide));
+  }, [maxSlide]);
+
+  const goPrev = useCallback(() => {
+    setCurrentSlide((prev) => Math.max(prev - 1, 0));
+  }, []);
+
+  const goTo = useCallback(
+    (index: number) => {
+      if (index >= 0 && index <= maxSlide) {
+        setCurrentSlide(index);
+      }
+    },
+    [maxSlide]
+  );
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        goNext();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goPrev();
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [goNext, goPrev]);
+
+  function handleEdgeClick(e: React.MouseEvent) {
+    const x = e.clientX;
+    const w = window.innerWidth;
+    if (x > w * 0.8) goNext();
+    else if (x < w * 0.2) goPrev();
+  }
+
+  const SlideComponent = SLIDES[currentSlide]?.component;
+  const slideTopic = SLIDES[currentSlide]?.topic ?? "";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div
+      className="relative w-screen h-screen overflow-hidden bg-paper"
+      onClick={handleEdgeClick}
+    >
+      {/* Progress bar at very top */}
+      <ProgressBar current={currentSlide} total={TOTAL_SLIDES} />
+
+      {/* Global background layers */}
+      <TopographicPattern />
+      <ParticleBackground />
+
+      {/* Logo top-right (cover slide handles its own) */}
+      {currentSlide !== 0 && (
+        <MineCloudLogo
+          width={60}
+          className="absolute top-8 right-8 z-30"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      )}
+
+      {/* Figure label top-left (cover has its own metadata) */}
+      {currentSlide !== 0 && (
+        <FigureLabel slideIndex={currentSlide} topic={slideTopic} />
+      )}
+
+      {/* Slide content with transitions */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentSlide}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -16 }}
+          transition={{ duration: 0.8, ease: EASE_OUT }}
+          className="absolute inset-0"
+        >
+          {SlideComponent && <SlideComponent />}
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Slide counter bottom-right */}
+      <SlideCounter current={currentSlide} total={TOTAL_SLIDES} />
+
+      {/* Navigation dots bottom-center */}
+      <NavigationDots
+        total={TOTAL_SLIDES}
+        current={currentSlide}
+        onNavigate={goTo}
+      />
     </div>
   );
 }
