@@ -17,10 +17,9 @@ export default function MineCloudLogo({
 }: MineCloudLogoProps) {
   return (
     <motion.div className={className} {...fadeAt(delay)}>
-      {/* Swap src to /minecloud-logo.png when the real logo is provided */}
       <Image
-        src="/minecloud-logo.svg"
-        alt="MineCloud — Pustaka Digital Pertambangan Indonesia"
+        src="/minecloud-logo.png"
+        alt="MineCloud"
         width={width}
         height={width}
         className="object-contain"

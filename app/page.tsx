@@ -13,9 +13,27 @@ import TopographicPattern from "@/components/visuals/TopographicPattern";
 import ParticleBackground from "@/components/visuals/ParticleBackground";
 
 import Slide1Cover from "@/components/slides/Slide1Cover";
+import Slide2Invitation from "@/components/slides/Slide2Invitation";
+import Slide3Fragmentation from "@/components/slides/Slide3Fragmentation";
+import Slide4Market from "@/components/slides/Slide4Market";
+import Slide5WhatIs from "@/components/slides/Slide5WhatIs";
+import Slide6Products from "@/components/slides/Slide6Products";
+import Slide7Trajectory from "@/components/slides/Slide7Trajectory";
+import Slide8WhyUs from "@/components/slides/Slide8WhyUs";
+import Slide9Closing from "@/components/slides/Slide9Closing";
+import Slide10Expansion from "@/components/slides/Slide10Expansion";
 
 const SLIDES = [
   { component: Slide1Cover, topic: "PARTNERSHIP PROPOSAL" },
+  { component: Slide2Invitation, topic: "INVITATION" },
+  { component: Slide3Fragmentation, topic: "THE FRAGMENTATION PROBLEM" },
+  { component: Slide4Market, topic: "MARKET REALITY" },
+  { component: Slide5WhatIs, topic: "WHAT IS MINECLOUD" },
+  { component: Slide6Products, topic: "PRODUCT ARCHITECTURE & MARKETPLACE MODEL" },
+  { component: Slide7Trajectory, topic: "5-YEAR REALISTIC TRAJECTORY" },
+  { component: Slide8WhyUs, topic: "COMPLEMENTARY STRENGTHS" },
+  { component: Slide9Closing, topic: "INVITATION" },
+  { component: Slide10Expansion, topic: "FUTURE EXPANSION" },
 ] as const;
 
 const TOTAL_SLIDES = 10;
@@ -98,7 +116,7 @@ export default function Presentation() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -16 }}
           transition={{ duration: 0.8, ease: EASE_OUT }}
-          className="absolute inset-0"
+          className="absolute inset-0 z-10"
         >
           {SlideComponent && <SlideComponent />}
         </motion.div>

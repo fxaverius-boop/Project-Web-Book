@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import { EASE_OUT, fadeAt, revealAt } from "@/lib/animations";
-import CoreSampleVisual from "@/components/visuals/CoreSampleVisual";
 import MineCloudLogo from "@/components/atoms/MineCloudLogo";
+import Image from "next/image";
 
 export default function Slide1Cover() {
   return (
@@ -14,18 +14,11 @@ export default function Slide1Cover() {
         style={{ letterSpacing: "0.15em" }}
         {...fadeAt(200)}
       >
-        MINECLOUD · A PARTNERSHIP PROPOSAL
+        MINECLOUD <span className="text-gold">·</span> A PARTNERSHIP PROPOSAL
       </motion.div>
 
-      {/* Top-right logo */}
-      <MineCloudLogo
-        width={80}
-        delay={400}
-        className="absolute top-6 right-8 z-20"
-      />
-
       {/* Main title block — left side, vertically centered */}
-      <div className="absolute left-8 lg:left-32 top-1/2 -translate-y-1/2 z-10 w-[50%]">
+      <div className="absolute left-8 lg:left-32 top-1/2 -translate-y-1/2 z-10 max-w-[60%]">
         {/* "MineCloud" display title */}
         <div className="overflow-hidden">
           <motion.h1
@@ -35,21 +28,7 @@ export default function Slide1Cover() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.6 }}
           >
-            {"MineCloud".split("").map((char, i) => (
-              <motion.span
-                key={i}
-                className="inline-block"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.4,
-                  ease: EASE_OUT,
-                  delay: 0.6 + i * 0.05,
-                }}
-              >
-                {char}
-              </motion.span>
-            ))}
+            Mine<span className="text-blue">Cloud</span>
           </motion.h1>
         </div>
 
@@ -59,13 +38,13 @@ export default function Slide1Cover() {
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.6, ease: EASE_OUT, delay: 1.0 }}
-          style={{ width: 60 }}
+          style={{ width: 80 }}
         />
 
         {/* Tagline */}
         <motion.p
           className="text-subhead text-navy"
-          style={{ fontSize: "clamp(20px, 2.5vw, 32px)" }}
+          style={{ fontSize: "clamp(20px, 2.5vw, 32px)", lineHeight: 1.35 }}
           {...revealAt(1400)}
         >
           Portal{" "}
@@ -74,41 +53,73 @@ export default function Slide1Cover() {
           <br />
           tambang Indonesia.
         </motion.p>
+
+        {/* Signature block */}
+        <motion.div
+          className="mt-20 flex gap-16 flex-wrap"
+          {...revealAt(2200)}
+        >
+          <div>
+            <div className="text-mono-small text-tertiary">DIPRESENTASIKAN UNTUK</div>
+            <div
+              className="font-display text-navy font-medium mt-2"
+              style={{ fontSize: "28px" }}
+            >
+              Ir. Ardyan Febrianto, S.T., MBA
+            </div>
+          </div>
+          <div>
+            <div className="text-mono-small text-tertiary">DIPRESENTASIKAN OLEH</div>
+            <div
+              className="font-display text-navy font-medium mt-2"
+              style={{ fontSize: "24px" }}
+            >
+              Ir. Fransiscus Saferius, S.T.
+            </div>
+            <div className="text-mono-small text-tertiary mt-2">
+              MEI 2026 <span className="text-gold">·</span> JAKARTA
+            </div>
+          </div>
+        </motion.div>
       </div>
 
-      {/* Signature block — bottom left */}
+      {/* RIGHT: MineCloud logo hero */}
       <motion.div
-        className="absolute bottom-16 left-8 lg:left-32 z-10"
-        {...revealAt(3700)}
+        className="absolute right-8 lg:right-40 top-0 bottom-0 w-[30%] flex items-center justify-center"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8, ease: EASE_OUT, delay: 1.0 }}
       >
-        <div className="text-mono-label text-gold mb-2">
-          DIPRESENTASIKAN UNTUK
-        </div>
-        <div
-          className="font-display text-navy font-medium"
-          style={{ fontSize: "28px" }}
-        >
-          [Nama Senior]
-        </div>
-
-        <div className="mt-4" />
-
-        <div className="text-mono-label text-gold mb-2">
-          DIPRESENTASIKAN OLEH
-        </div>
-        <div
-          className="font-display text-navy font-medium"
-          style={{ fontSize: "24px" }}
-        >
-          Ir. Fransiscus Saferius, S.T.
-        </div>
-        <div className="text-mono-small text-tertiary mt-2">
-          MEI 2026
-        </div>
+        <Image
+          src="/minecloud-logo.png"
+          alt="MineCloud"
+          width={520}
+          height={520}
+          className="w-full max-w-[520px] h-auto object-contain"
+          priority
+        />
       </motion.div>
 
-      {/* Right side hero — Core Sample */}
-      <CoreSampleVisual />
+      {/* Bottom-right decorative contour */}
+      <motion.svg
+        className="absolute right-12 bottom-20 opacity-60"
+        width="180"
+        height="120"
+        viewBox="0 0 180 120"
+        fill="none"
+        {...fadeAt(3000)}
+      >
+        <g stroke="var(--accent-navy)" strokeOpacity=".15" strokeWidth=".8">
+          <path d="M0 60 Q 40 30 80 50 T 180 40" />
+          <path d="M0 80 Q 50 50 90 70 T 180 60" />
+          <path d="M0 100 Q 60 70 100 90 T 180 80" />
+        </g>
+        <g stroke="var(--accent-blue-soft)" strokeOpacity=".35" strokeWidth=".7" fill="none">
+          <path d="M20 20 L60 20 L60 10 L100 10" />
+          <circle cx="20" cy="20" r="2" fill="var(--accent-blue-soft)" fillOpacity=".5" />
+          <circle cx="100" cy="10" r="2" fill="var(--accent-blue-soft)" fillOpacity=".5" />
+        </g>
+      </motion.svg>
     </div>
   );
 }
